@@ -16,6 +16,7 @@ HOT, HOT_H = "076 254 8383", "+94762548383"
 WA, WA_H = "077 265 8383", "94772658383"
 MAIL = "support@epicceylon.lk"
 MAIL2 = "epicceylonforeign@gmail.com"
+SITE = "https://epic-ceylon.onrender.com"   # change to https://epicceylon.lk when the domain is pointed here
 MAPS = "https://maps.google.com/?q=Epic+Campus,+Sri+Dewamitha+Road,+Galle,+Sri+Lanka"
 
 LANGS = [("en", "English", "EN", ""), ("si", "සිංහල", "සිං", "si/"), ("ta", "தமிழ்", "த", "ta/")]
@@ -71,7 +72,8 @@ def head(c, page, title, desc, extra=""):
     fonts = "family=Unbounded:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700"
     if L == "si": fonts += "&family=Noto+Sans+Sinhala:wght@400;500;600;700"
     if L == "ta": fonts += "&family=Noto+Sans+Tamil:wght@400;500;600;700"
-    alts = "".join(f'<link rel="alternate" hreflang="{code}" href="{r}{pre}{page}">' for code,_n,_s,pre in LANGS)
+    alts = "".join(f'<link rel="alternate" hreflang="{code}" href="{SITE}/{pre}{"" if page=="index.html" else page}">' for code,_n,_s,pre in LANGS)
+    pre_cur = {code:pre for code,_n,_s,pre in LANGS}[L]
     return f'''<!DOCTYPE html>
 <html lang="{L}" data-theme="light">
 <head>
@@ -79,8 +81,14 @@ def head(c, page, title, desc, extra=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Epic Ceylon">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{r}images/photos/p02.jpg">
+<meta property="og:url" content="{SITE}/{pre_cur}{'' if page=='index.html' else page}">
+<meta property="og:locale" content="{ {'en':'en_US','si':'si_LK','ta':'ta_LK'}[L] }">
+<meta property="og:image" content="{SITE}/images/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Epic Ceylon – work in Japan through a legal, transparent SSW pathway">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/images/og.jpg">
+<link rel="canonical" href="{SITE}/{pre_cur}{'' if page=='index.html' else page}">
 {alts}
 <link rel="icon" href="{r}images/epic-ceylon-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
